@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+
+            background-image: url('https://img.magnific.com/premium-vector/shopping-doodle-outline-seamless-pattern-background-vector-illustration_7087-2895.jpg?semt=ais_hybrid&w=740&q=80');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .outer-container {
+            width: 420px;
+            background: #92BEE3;
+            border: 2px solid black;
+            border-radius: 8px;
+            padding: 40px 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 8px 0;
+        }
+
+        table input {
+            width: 220px;
+            padding: 8px;
+            margin-left: 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+        }
+
+        button {
+            width: 100%;
+            height: 42px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="outer-container">
+
+        <h2>Create Account</h2>
+
+        <form id="registerForm">
+
+            <table>
+
+                <tr>
+                    <td><label>NAME :</label></td>
+                    <td><input id="name" type="text" placeholder="Enter your name"></td>
+                </tr>
+
+                <tr>
+                    <td><label>USERNAME :</label></td>
+                    <td><input id="username" type="text" placeholder="Enter your username"></td>
+                </tr>
+
+                <tr>
+                    <td><label>EMAIL :</label></td>
+                    <td><input id="email" type="email" placeholder="example@gmail.com"></td>
+                </tr>
+
+                <tr>
+                    <td><label>PASSWORD :</label></td>
+                    <td><input id="password" type="password" placeholder="Enter password"></td>
+                </tr>
+
+                <tr>
+                    <td><label>CONFIRM :</label></td>
+                    <td><input id="confirm_password" type="password" placeholder="Confirm password"></td>
+                </tr>
+
+            </table>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+    <script>    const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
+
+    if (!name || !username || !email || !password || !confirmPassword) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const exists = users.find(user => user.email === email);
+
+    if (exists) {
+        alert("Email already registered.");
+        return;
+    }
+
+    users.push({
+        name,
+        username,
+        email,
+        password
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registration Successful!");
+
+    window.location.href = "login.html";
+});
+</script>
+</body>
+
+</html>

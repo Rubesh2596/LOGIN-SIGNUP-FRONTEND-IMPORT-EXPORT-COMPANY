@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GlobalX</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+        body { background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        header { background-color: #ffffff; border-bottom: 2px solid black; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 24px; font-weight: 700; color: black; text-decoration: none; }
+        .logo span { color: #92BEE3; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul li a { text-decoration: none; color: black; font-weight: 500; }
+        .logout-btn { background-color: #92BEE3; color: black; border: 2px solid black; padding: 8px 25px; border-radius: 5px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .about { padding: 80px 50px; display: flex; align-items: center; gap: 50px; background-color: #92BEE3; flex-wrap: wrap; min-height: 80vh; }
+        .about-text { flex: 1; min-width: 300px; color: black; }
+        .about-text h2 { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
+        .about-text p { font-size: 16px; font-weight: 400; margin-bottom: 15px; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img { width: 100%; border: 2px solid black; border-radius: 8px; }
+        footer { background-color: #222; color: white; padding: 40px 50px; text-align: center; }
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 15px 20px; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .about { flex-direction: column; padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Global<span>X</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </header>
+
+    <section class="about">
+        <div class="about-text">
+            <h2>Who We Are</h2>
+            <p>With over a decade of experience in international trade, GlobalX is your trusted partner for navigating the complexities of global supply chains.</p>
+            <p>We pride ourselves on professional integrity, timely deliveries, and comprehensive customs compliance to ensure your goods reach their destination without delay.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1551281622-7714ce996135?q=80&w=2070&auto=format&fit=crop" alt="Import Export Operations">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GlobalX Import & Export Co. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("logoutBtn").addEventListener("click", function() {
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>

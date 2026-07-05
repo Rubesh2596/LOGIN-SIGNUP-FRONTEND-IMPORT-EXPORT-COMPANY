@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        * {
+            font-family: "Poppins", sans-serif;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('https://img.magnific.com/premium-vector/shopping-doodle-outline-seamless-pattern-background-vector-illustration_7087-2895.jpg?semt=ais_hybrid&w=740&q=80');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .outer-container {
+            border: 2px solid black;
+            /* box-shadow: 0px 0px 10px 5px #B9B0E9; */
+            padding: 60px 30px 30px 30px;
+            border-radius: 8px;
+            background: none;
+            background: #92BEE3;
+        }
+
+        table input {
+            width: 200px;
+            padding: 5px;
+            margin: 0 0 0 10px;
+        }
+
+        form {
+            margin: 0 0 15px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+        }
+
+        .forgot-check {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        button {
+            width: 310px;
+            height: 40px;
+            padding: 10px 0 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="outer-container">
+        <CENTer>
+            <h3>WELCOME BACK</h3>
+        </CENTer>
+        <form>
+            <table>
+                <tr>
+                    <td> <label>EMAIL : </label></td>
+                    <td> <input id="email" type="text" placeholder="abishek@gmail.com"> </td>
+                </tr>
+                <tr>
+                    <td> <label>PASSWORD :</label></td>
+                    <td> <input id="password" type="password" placeholder="Enter your password !"> </td>
+                </tr>
+            </table>
+            <div class="forgot-check">
+                <div><input id="remember" type="checkbox">
+                    <label for="remember">Remember me</label>
+                </div>
+                <div><a href="forgot-password.html">Forgot Password ?</a></div>
+            </div>
+
+
+
+
+
+        </form>
+        <center><button id="login">Login</button></center>
+        <center>
+            <p>Don't have an account ? <a href="register.html">Sign up</a></p>
+        </center>
+
+
+    </div>
+    <script>
+        const loginBtn = document.getElementById("login");
+
+        loginBtn.addEventListener("click", function () {
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+
+            const user = users.find(user =>
+                user.email === email && user.password === password
+            );
+
+            if (user) {
+                alert("Login Successful");
+
+                localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+                window.location.href = "index.html";
+            } else {
+                alert("Invalid Email or Password");
+            }
+        });
+
+    </script>
+</body>
+
+</html>
